@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    *{
+        margin: 0;
+        padding:0;
+        box-sizing:border-box;
+       }
+       body{
+           width:100vw;
+           height:100vh;
+           background-color:rgba(245, 191, 191, 0.609);
+           display:grid;
+           place-items:center;
+       }
+       html{
+           font-size: 10px;
+           }
+           .sky{
+            width:40vw;
+            aspect-ratio:1;
+            background-color:rgba(255, 166, 0, 0.751);
+            display:grid;
+            place-items:center;
+            animation:skychange 8s ease-in-out 0s infinite ;
+           }
+           @keyframes skychange{
+            0%{
+background-color:rgba(255, 166, 0, 0.751);
+            }
+            25%{
+                background-color:rgba(233, 166, 41, 0.751);
+            }
+            50%{
+                background-color:black;
+            }
+            75%{
+                background-color:rgba(233, 166, 41, 0.751);
+            }
+            100%{
+                background-color:rgba(255, 166, 0, 0.751);
+            }
+           }
+           .sun{
+            width:22vw;
+            aspect-ratio: 1;
+            background-color:rgba(240, 19, 19, 0.874);
+            border-radius:50%;
+            position: relative;
+            overflow: hidden;
+            &::before{
+                content:" ";
+                width:22vw;
+    position: absolute;
+            aspect-ratio: 1;
+            border-radius:inherit;
+            background-color: black;
+            animation:moonwalk 8s ease-in-out 0s infinite normal;
+            }
+           }
+           @keyframes moonwalk{
+            0%{
+translate:100%;
+scale:1;
+            }
+            50%{
+transition:0%;
+scale:0.9;
+box-shadow:0px 0px 25px rgba(240, 19, 19, 0.874);
+            }
+            100%{
+                
+translate:-100%;
+scale:0.92;
+           
+            }
+           }
+</style>
+</head>
+<div class="sky">
+    <div class="sun"></div>
+</div>
+    
+</body>
+</html>
